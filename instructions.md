@@ -6,6 +6,19 @@
 > request back into this repository. An AI reviewer will check your PR against `rubric.md` and
 > leave feedback directly on the PR. See `README.md` for the full workflow.
 
+## Core path
+
+1. Complete **CFU ladder (checkpoints)**.
+2. Complete **Step-by-Step Instructions**.
+3. Complete **Step 1: Choose your integration pair and scenario**.
+4. Complete **Step 2: Prepare the destination**.
+5. Complete **Step 3: Sketch the workflow structure**.
+6. Complete **Step 4: Configure the source (credentials + trigger)**.
+7. Complete **Step 5: Use a Manual Trigger for dry runs (recommended)**.
+8. Complete **Step 6: Transform data with the Set node**.
+
+> **Work requirement:** The tips provide guidance and partial templates. They do not provide the complete solution. You must do the work, run the checks, and explain your own result.
+
 ## Learning Goal
 
 You will map one source event into one destination record and prove the workflow ran correctly.
@@ -23,6 +36,9 @@ The workflow should be small enough that another person can trace the event path
 
 ## Pseudocode
 
+<details>
+<summary>Show code for this step (text)</summary>
+
 ```text
 INPUT: one source event payload
 DECIDE: destination fields and required transformations
@@ -31,9 +47,14 @@ VERIFY: inspect the destination record and the execution trace
 EXPLAIN: justify the mapping and the operational risk
 ```
 
+</details>
+
 ## Prompt Discipline
 
 Use AI for review, debugging, or critique. Do not ask it to produce the final artifact or final answer.
+
+<details>
+<summary>Show code for this step (text)</summary>
 
 ```text
 Role: Workflow design reviewer
@@ -43,6 +64,8 @@ Constraints: Do not build the workflow for me. Identify brittle fields and missi
 Output format: three mapping risks, two verification checks, and one simplification.
 Verification: Name the trace or record that proves the workflow ran correctly.
 ```
+
+</details>
 
 ## Build
 
@@ -74,6 +97,7 @@ Do: Lock a minimal scope: **one start event** and **one place to write**.
 
 **Suggested track (Telegram to Airtable)**
 Use this if you want the shortest path: **Telegram Trigger** to **Set** to **Airtable** (create record).
+Prerequisites for this track: a Telegram account (to create a bot with @BotFather) and an Airtable personal access token (PAT) with write access to your base.
 
 ---
 
@@ -110,6 +134,9 @@ Do: Same skeleton for almost any pair.
 1. Create a new workflow (example name: **Multi-app log: source to destination**).
 2. Plan nodes:
 
+<details>
+<summary>Show code for this step (code)</summary>
+
 ```
 Source trigger (Telegram / Webhook / …)
   ↓
@@ -117,6 +144,8 @@ Set — normalize fields for your destination
   ↓
 Destination (Airtable / Sheets / …)
 ```
+
+</details>
 
 3. Add empty nodes in that order and connect them: you’ll configure credentials next.
 
@@ -153,6 +182,9 @@ Do: Test mapping **without** depending on the live source while you iterate.
 
 **Example stub (illustrative only: adjust to your actual `$json`):**
 
+<details>
+<summary>Show code for this step (json)</summary>
+
 ```json
 {
   "message": {
@@ -162,6 +194,8 @@ Do: Test mapping **without** depending on the live source while you iterate.
   }
 }
 ```
+
+</details>
 
 3. Run **Execute workflow** from the Manual Trigger and confirm the Set node receives these fields.
 
@@ -295,3 +329,41 @@ Before you submit:
 - Add one operational control: routing, duplicate detection, error notification, retry handling, or a second destination field for source id.
 - Create a small UI with vibecoding only if it safely submits or previews the event payload.
 - Deploy the UI only if it can run without exposing credentials.
+
+## Progressive tips and templates
+
+Use this section after you try the core path.
+
+### Tip 1: Complete one checkpoint
+
+Finish one task and record its evidence before you start the next task.
+
+### Tip 2: Open only the help for the current task
+
+If the lab contains a collapsed code block, open the block for the current step. The block is a partial template. It is not the complete solution.
+
+### Tip 3: Ask for one missing piece
+
+If you are stuck, state the task, the result you expected, the result you observed, and the smallest check you tried.
+
+## Learning flow and CFU
+
+Use this workflow for the lab.
+
+1. Complete the core path before you start optional work.
+2. Work on one step at a time. Use a 20-minute work block.
+3. After each block, write one sentence: what changed, what you observed, or what you will check next.
+4. If you are stuck for 10 minutes, stop. Record the symptom, two possible causes, and the smallest next check.
+5. Use AI for explanation, review, or debugging. Keep the final code, evidence, and decisions in your own files.
+
+### CFU check
+
+Submit `lab_proof.md` with these five items:
+
+- The lab goal and the artifact that you changed.
+- One input or run and the evidence that it produced.
+- The final output.
+- One failure, limitation, or unanswered question.
+- One reusable rule for your next lab.
+
+Use short sentences. Name files, commands, inputs, and outputs. This check supports clear technical writing, focused task steps, and structured reflection.

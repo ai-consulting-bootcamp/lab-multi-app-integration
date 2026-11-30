@@ -1,7 +1,5 @@
 # Telegram screams, Sheets remembers
 
-**Track:** Module 3 — Advanced agents & n8n · **When:** Week 5, Day 3 · **Status:** Required
-
 This repository contains everything you need for this lab.
 
 ## Files
